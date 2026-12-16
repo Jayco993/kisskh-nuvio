@@ -1,0 +1,20 @@
+{
+  "name": "KissKH Only",
+  "version": "1.0.0",
+  "scrapers": [
+    {
+      "id": "kisskh",
+      "name": "KissKH",
+      "description": "Korean and Asian dramas/movies from KissKH",
+      "version": "1.0.0",
+      "author": "you",
+      "supportedTypes": ["movie", "tv"],
+      "filename": "providers/kisskh.js",
+      "enabled": true,
+      "hasSettings": false,
+      "formats": ["mp4", "m3u8"],
+      "logo": "https://kisskh.ovh/favicon.ico",
+      "contentLanguage": ["ko", "zh", "ja", "th", "en"]
+    }
+  ]
+}
