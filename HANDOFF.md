@@ -26,3 +26,11 @@
 3. 2026-12-23: owner pushed the build workflow from Termux.
 4. 2026-12-23: chose Termux to add the workflow.
 5. 2026-12-23: researched the workflow 403; retried, still blocked.
+<!-- auto:start -->
+## Auto log (written by GitHub, do not edit)
+- Last build: result: success commit: e7b0e51deedcf872a8432c41342bb7fb9daa9948 
+- 2026-12-23 30164d2 Add handoff workflow
+- 2026-12-23 64c5ef9 Add auto-handoff workflow copy [skip ci]
+- 2026-12-23 547bf2d tdl-app: build success [skip ci]
+- 2026-12-23 e7b0e51 tdl-app: add build workflow
+- 2026-12-23 f2e3d52 tdl-app: Go download engine and Android app (workflow copy to be moved)
