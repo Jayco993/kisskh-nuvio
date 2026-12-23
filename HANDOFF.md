@@ -2,8 +2,8 @@
 
 ## Current state (2026-12-23)
 - Goal: simple download-only Android app based on tdl's download logic. Top priority: downloads must not pause or stop on their own.
-- Owner chose an Android APK. No app code pushed yet.
-- Next step: push `tdl-app/` (Go engine + Kotlin foreground service) and `.github/workflows/tdl-app.yml` that builds the APK.
+- Owner chose an Android APK. App code is written but **not pushed yet**: the push (with `.github/workflows/tdl-app.yml`) got a 403.
+- Next step: push `tdl-app/` without the workflow file; add the workflow once the connector may write it (or the owner adds it by hand).
 
 ## Build plan
 - Go engine via gomobile, gotd/td v0.140.0, backoff/v4 v4.3.0, Go 1.25.8; tdl's Desktop app ID (tdl `pkg/tclient/app.go`).
@@ -14,6 +14,7 @@
 - Reconnect gives up after 5 min; failed `.tmp` is deleted; resume record cleared even when files fail; expired file reference not refreshed; no Android keep-alive.
 
 ## Recent changes (last 5)
-1. 2026-12-23: recorded Android choice and build plan.
-2. 2026-12-23: analysed tdl. No code changed.
-3. 2026-12-23: GitHub connector test passed (secret word: mango).
+1. 2026-12-23: wrote app code; push failed with 403. Nothing built.
+2. 2026-12-23: recorded Android choice and build plan.
+3. 2026-12-23: analysed tdl. No code changed.
+4. 2026-12-23: GitHub connector test passed (secret word: mango).
