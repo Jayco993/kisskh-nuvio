@@ -2,9 +2,10 @@
 
 ## Current state (2026-12-23)
 - Goal: simple download-only Android app based on tdl's download logic. Top priority: downloads must not pause or stop on their own.
-- Code pushed: `tdl-app/engine` (Go), `tdl-app/android` (Kotlin). Build workflow added from Termux (commit e7b0e51). **First build result not yet checked; app not tested.**
-- Next step: read `tdl-app/build-status.txt`, fix errors until it builds. APK = artifact `tdl-apk` on the Actions run: https://github.com/Jayco993/kisskh-nuvio/actions
-- Pending: owner installs `tdl-app/handoff.yml` as `.github/workflows/handoff.yml` (auto log of commits and build result at the bottom of this file; not yet run).
+- Code pushed: `tdl-app/engine` (Go), `tdl-app/android` (Kotlin). **First build succeeded (commit e7b0e51). App not tested.**
+- Next step: owner installs the APK (artifact `tdl-apk` on the successful run at https://github.com/Jayco993/kisskh-nuvio/actions) and tests a download.
+- Pending: `tdl-app/handoff.yml` is not installed yet (connector got 403 again). Owner runs in Termux, in the repo folder:
+  `git pull --rebase && cp tdl-app/handoff.yml .github/workflows/ && git add .github/workflows/handoff.yml && git commit -m "Add handoff workflow" && git push`
 
 ## Workflow file changes
 - The connector gets 403 on `.github/workflows/` (likely no `Workflows` permission). Owner pushes such changes from Termux (`gh` is logged in with `workflow` scope): edit the copy in `tdl-app/`, then copy it into `.github/workflows/`, commit and push.
@@ -20,8 +21,8 @@
 - Signing key is cached by Actions (dropped after 7 idle days); then uninstall before updating.
 
 ## Recent changes (last 5)
-1. 2026-12-23: added auto-handoff workflow copy (`tdl-app/handoff.yml`).
-2. 2026-12-23: owner pushed the build workflow from Termux.
-3. 2026-12-23: chose Termux to add the workflow.
-4. 2026-12-23: researched the workflow 403; retried, still blocked.
-5. 2026-12-23: pushed app code without the workflow (403).
+1. 2026-12-23: confirmed first build succeeded; retried adding the handoff workflow, still 403.
+2. 2026-12-23: added auto-handoff workflow copy (`tdl-app/handoff.yml`).
+3. 2026-12-23: owner pushed the build workflow from Termux.
+4. 2026-12-23: chose Termux to add the workflow.
+5. 2026-12-23: researched the workflow 403; retried, still blocked.
