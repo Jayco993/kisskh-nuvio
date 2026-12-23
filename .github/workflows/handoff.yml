@@ -1,0 +1,40 @@
+name: handoff
+on:
+  push:
+    branches: [master]
+  workflow_run:
+    workflows: [tdl-app]
+    types: [completed]
+permissions:
+  contents: write
+concurrency:
+  group: handoff
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 30
+      - name: Update HANDOFF.md
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          for i in 1 2 3; do
+            git fetch -q origin master
+            git reset -q --hard origin/master
+            sed -i '/^<!-- auto:start -->$/,$d' HANDOFF.md
+            {
+              echo '<!-- auto:start -->'
+              echo '## Auto log (written by GitHub, do not edit)'
+              if [ -f tdl-app/build-status.txt ]; then
+                echo "- Last build: $(head -n 2 tdl-app/build-status.txt | tr '\n' ' ')"
+              fi
+              git log -n 30 --format='- %ad %h %s' --date=short | grep -v HANDOFF | head -n 5
+            } >> HANDOFF.md
+            git diff --quiet && exit 0
+            git commit -qam 'HANDOFF: auto log [skip ci]'
+            git push -q origin HEAD:master && exit 0
+          done
+          exit 1
