@@ -1,6 +1,7 @@
 # Handoff notes
 
 ## Current state (2026-12-23)
+- Checking: APK signature matches ~/tdl.keystore (so updates install over the app). UNTESTED.
 - DOING NOW: fix download stuck "retrying ... engine forcibly closed" after closing the app. Why: top priority. File: tdl-app/engine/download.go (chunk timeout 60s to 3 min; show progress and clear error per chunk). UNTESTED.
 - Next step: check build, install new APK over the old one, repeat the close-app test. Exact cause not proven. Updating over old app also UNTESTED.
 - Goal: simple download-only Android app based on tdl's download logic. Top priority: downloads must not pause or stop on their own.
