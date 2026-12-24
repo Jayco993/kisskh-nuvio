@@ -34,9 +34,9 @@
 5. 2026-12-24: owner rejected the redesigned UI; a new design is next.
 <!-- auto:start -->
 ## Auto log (written by GitHub, do not edit)
-- Last build: result: success commit: 53b5477599c3306a59326e442feeebb40e6838a1 
+- Last build: result: success commit: 02ed38402f953e87b8ebdbb070c4306f9dfaf294 
+- 2026-12-24 457402e tdl-app: build success [skip ci]
+- 2026-12-24 2bb735f handoff: review TMPlayer [skip ci]
 - 2026-12-24 02ed384 tdl-app: all files access, resume old partial files
 - 2026-12-24 ecfc3b1 handoff: plan resume of old partial files [skip ci]
 - 2026-12-24 fd68885 handoff: old part file blocks download [skip ci]
-- 2026-12-24 ccd3f83 handoff: check apk signing key [skip ci]
-- 2026-12-24 84b7a85 tdl-app: build success [skip ci]
