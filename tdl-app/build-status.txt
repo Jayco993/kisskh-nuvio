@@ -1,7 +1,6 @@
 result: success
-commit: bb93cbea3dca9f7aece6b3e27fadde95b5c35937
+commit: 70c5f0d7f320c538c3c7c3b9f2e16310c745654b
 
-go: downloading gopkg.in/check.v1 v1.0.0-20190902080502-41f04d3bba15
 go: downloading github.com/kr/pretty v0.2.1
 go: downloading github.com/kr/text v0.2.0
 go: downloading golang.org/x/mobile v0.0.0-20261210021432-8278c22f72ca
@@ -50,23 +49,24 @@ Daemon will be stopped at the end of the build
 > Task :app:mergeDebugAssets
 > Task :app:compressDebugAssets
 > Task :app:mergeDebugStartupProfile
-> Task :app:mergeDebugJniLibFolders
 > Task :app:checkDebugDuplicateClasses
+> Task :app:mergeDebugJniLibFolders
 > Task :app:processDebugResources
 > Task :app:mergeLibDexDebug
 > Task :app:mergeDebugNativeLibs
-
-> Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libgojni.so.
-
 > Task :app:desugarDebugFileDependencies
 > Task :app:validateSigningDebug
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libgojni.so.
+
 > Task :app:mergeExtDexDebug
 
 > Task :app:compileDebugKotlin
-w: file:///home/runner/work/kisskh-nuvio/kisskh-nuvio/tdl-app/android/app/src/main/java/app/tdl/MainActivity.kt:265:57 'SOFT_INPUT_ADJUST_RESIZE: Int' is deprecated. Deprecated in Java
+w: file:///home/runner/work/kisskh-nuvio/kisskh-nuvio/tdl-app/android/app/src/main/java/app/tdl/MainActivity.kt:263:94 'onBackPressed(): Unit' is deprecated. Deprecated in Java
+w: file:///home/runner/work/kisskh-nuvio/kisskh-nuvio/tdl-app/android/app/src/main/java/app/tdl/MainActivity.kt:362:57 'SOFT_INPUT_ADJUST_RESIZE: Int' is deprecated. Deprecated in Java
 
 > Task :app:compileDebugJavaWithJavac NO-SOURCE
 > Task :app:dexBuilderDebug
@@ -77,7 +77,7 @@ w: file:///home/runner/work/kisskh-nuvio/kisskh-nuvio/tdl-app/android/app/src/ma
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798081545223.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798082834162.json
 
-BUILD SUCCESSFUL in 24s
+BUILD SUCCESSFUL in 20s
 37 actionable tasks: 37 executed
