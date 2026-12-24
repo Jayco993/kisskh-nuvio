@@ -21,11 +21,13 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      # Same signing key between builds, so updates install over the old app.
-      - uses: actions/cache@v4
-        with:
-          path: ~/.android/debug.keystore
-          key: tdl-debug-keystore
+      - name: Signing key
+        env:
+          KEY: ${{ secrets.TDL_KEYSTORE_B64 }}
+        run: |
+          test -n "$KEY"
+          echo "$KEY" | base64 -d > "$RUNNER_TEMP/tdl.keystore"
+          echo "TDL_KEYSTORE=$RUNNER_TEMP/tdl.keystore" >> "$GITHUB_ENV"
       - name: Build engine
         working-directory: tdl-app/engine
         run: |

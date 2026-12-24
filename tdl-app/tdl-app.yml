@@ -1,0 +1,66 @@
+name: tdl-app
+on:
+  push:
+    paths: ['tdl-app/engine/**', 'tdl-app/android/**', '.github/workflows/tdl-app.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.8'
+          cache: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Signing key
+        env:
+          KEY: ${{ secrets.TDL_KEYSTORE_B64 }}
+        run: |
+          test -n "$KEY"
+          echo "$KEY" | base64 -d > "$RUNNER_TEMP/tdl.keystore"
+          echo "TDL_KEYSTORE=$RUNNER_TEMP/tdl.keystore" >> "$GITHUB_ENV"
+      - name: Build engine
+        working-directory: tdl-app/engine
+        run: |
+          set -o pipefail
+          {
+            export GOTOOLCHAIN=auto
+            go mod tidy
+            go install golang.org/x/mobile/cmd/gomobile@latest golang.org/x/mobile/cmd/gobind@latest
+            go get golang.org/x/mobile/bind@latest
+            export PATH="$PATH:$(go env GOPATH)/bin" ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME"
+            gomobile init
+            mkdir -p ../android/app/libs
+            gomobile bind -target=android/arm64,android/arm -androidapi 26 -o ../android/app/libs/engine.aar .
+          } 2>&1 | tee -a "$GITHUB_WORKSPACE/build.log"
+        shell: bash -e {0}
+      - name: Build APK
+        working-directory: tdl-app/android
+        run: |
+          set -o pipefail
+          gradle --no-daemon assembleDebug 2>&1 | tee -a "$GITHUB_WORKSPACE/build.log"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tdl-apk
+          path: tdl-app/android/app/build/outputs/apk/debug/app-debug.apk
+      # Result is committed so it can be read through the GitHub connector.
+      - name: Record result
+        if: always()
+        run: |
+          { echo "result: ${{ job.status }}"; echo "commit: $GITHUB_SHA"; echo; tail -n 80 build.log; } > /tmp/status.txt
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git pull --rebase --autostash origin "$GITHUB_REF_NAME"
+          cp /tmp/status.txt tdl-app/build-status.txt
+          git add tdl-app/build-status.txt
+          git commit -m "tdl-app: build ${{ job.status }} [skip ci]"
+          git push origin "HEAD:$GITHUB_REF_NAME"
