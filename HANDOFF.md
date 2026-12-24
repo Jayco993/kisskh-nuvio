@@ -3,7 +3,8 @@
 ## Current state (2026-12-23)
 - Goal: simple download-only Android app based on tdl's download logic. Top priority: downloads must not pause or stop on their own.
 - Code pushed: `tdl-app/engine` (Go), `tdl-app/android` (Kotlin). **First build succeeded (commit e7b0e51). App installs and shows login; downloads not tested.**
-- Next step: owner installs the new APK (redesigned screens) from the latest Actions run, logs in, tests a download. If the build fails, read `tdl-app/build-status.txt`.
+- Owner has the redesign APK but dislikes the design (download test UNTESTED).
+- Next step: new fun, aesthetic UI inspired by open-source apps (e.g. Seal). Owner attaches tdl-ui.zip.
 - Auto log workflow is installed and working (bottom of this file).
 
 ## Workflow file changes
@@ -20,11 +21,11 @@
 - Signing key is cached by Actions (dropped after 7 idle days); then uninstall before updating.
 
 ## Recent changes (last 5)
-1. 2026-12-23: redesigned the UI (owner found it ugly), script via Termux; build not checked yet.
-2. 2026-12-23: owner installed the handoff workflow from Termux; confirmed it runs.
-3. 2026-12-23: confirmed first build succeeded; retried adding the handoff workflow, still 403.
-4. 2026-12-23: added auto-handoff workflow copy (`tdl-app/handoff.yml`).
-5. 2026-12-23: owner pushed the build workflow from Termux.
+1. 2026-12-24: owner rejected the redesigned UI; a new design is next.
+2. 2026-12-23: redesigned the UI (owner found it ugly), script via Termux; build not checked yet.
+3. 2026-12-23: owner installed the handoff workflow from Termux; confirmed it runs.
+4. 2026-12-23: confirmed first build succeeded; retried adding the handoff workflow, still 403.
+5. 2026-12-23: added auto-handoff workflow copy (`tdl-app/handoff.yml`).
 <!-- auto:start -->
 ## Auto log (written by GitHub, do not edit)
 - Last build: result: success commit: 2b8735f9133fff7ac1613a55d48910e7b6f1f72b 
