@@ -34,8 +34,8 @@
 <!-- auto:start -->
 ## Auto log (written by GitHub, do not edit)
 - Last build: result: success commit: 53b5477599c3306a59326e442feeebb40e6838a1 
+- 2026-12-24 02ed384 tdl-app: all files access, resume old partial files
+- 2026-12-24 ecfc3b1 handoff: plan resume of old partial files [skip ci]
+- 2026-12-24 fd68885 handoff: old part file blocks download [skip ci]
+- 2026-12-24 ccd3f83 handoff: check apk signing key [skip ci]
 - 2026-12-24 84b7a85 tdl-app: build success [skip ci]
-- 2026-12-24 53b5477 tdl-app: longer chunk timeout, per-chunk progress
-- 2026-12-24 e5d2b89 handoff: plan download retry fix [skip ci]
-- 2026-12-24 54e553e handoff: plan download-stop bug [skip ci]
-- 2026-12-24 912a8f8 tdl-app: build success [skip ci]
