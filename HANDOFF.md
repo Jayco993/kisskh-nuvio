@@ -4,7 +4,7 @@
 - Goal: simple download-only Android app based on tdl's download logic. Top priority: downloads must not pause or stop on their own.
 - Code pushed: `tdl-app/engine` (Go), `tdl-app/android` (Kotlin). **First build succeeded (commit e7b0e51). App installs and shows login; downloads not tested.**
 - Owner has the redesign APK but dislikes the design (download test UNTESTED).
-- Next step: new fun, aesthetic UI inspired by open-source apps (e.g. Seal). Owner attaches tdl-ui.zip.
+- Next step: restyle like github.com/dracu-lah/TMPlayer (look only, no GPL code): dark, sky-blue accent, filter pills, rounded cards, floating bottom bar. Owner attaches tdl-ui.zip.
 - Auto log workflow is installed and working (bottom of this file).
 
 ## Workflow file changes
