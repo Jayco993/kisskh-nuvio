@@ -3,7 +3,7 @@
 ## Current state (2026-12-23)
 - Goal: simple download-only Android app based on tdl's download logic. Top priority: downloads must not pause or stop on their own.
 - Code pushed: `tdl-app/engine` (Go), `tdl-app/android` (Kotlin). **First build succeeded (commit e7b0e51). App installs and shows login; downloads not tested.**
-- Next step: check the v3 UI build, install, test login and a download (all UNTESTED). Why: owner disliked the old UI; v3 follows TMPlayer's look (no code copied).
+- Next step: install the v3 APK (Download/tdl-v3), test login and a download (UNTESTED). v3 build succeeded.
 - Auto log workflow is installed and working (bottom of this file).
 
 ## Workflow file changes
