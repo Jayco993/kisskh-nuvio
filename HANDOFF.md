@@ -34,8 +34,8 @@
 <!-- auto:start -->
 ## Auto log (written by GitHub, do not edit)
 - Last build: result: success commit: ab3227a2da80ef5d01d557e6219e4b6b10a7475d 
+- 2026-12-24 53b5477 tdl-app: longer chunk timeout, per-chunk progress
+- 2026-12-24 e5d2b89 handoff: plan download retry fix [skip ci]
+- 2026-12-24 54e553e handoff: plan download-stop bug [skip ci]
 - 2026-12-24 912a8f8 tdl-app: build success [skip ci]
 - 2026-12-24 ab3227a tdl-app: fixed signing key
-- 2026-12-24 a1b77ae handoff: plan fixed signing key [skip ci]
-- 2026-12-24 9375e91 tdl-app: build success [skip ci]
-- 2026-12-24 70c5f0d tdl-app: v4 saved messages
