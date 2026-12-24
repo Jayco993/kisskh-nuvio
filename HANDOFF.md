@@ -29,8 +29,8 @@
 <!-- auto:start -->
 ## Auto log (written by GitHub, do not edit)
 - Last build: result: success commit: 70c5f0d7f320c538c3c7c3b9f2e16310c745654b 
+- 2026-12-24 ab3227a tdl-app: fixed signing key
+- 2026-12-24 a1b77ae handoff: plan fixed signing key [skip ci]
 - 2026-12-24 9375e91 tdl-app: build success [skip ci]
 - 2026-12-24 70c5f0d tdl-app: v4 saved messages
 - 2026-12-24 8844936 handoff: saved messages is priority [skip ci]
-- 2026-12-24 d6cbfce handoff: plan saved messages, retry, folder [skip ci]
-- 2026-12-24 402a8e4 handoff: testing v3 APK [skip ci]
