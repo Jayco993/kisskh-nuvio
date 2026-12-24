@@ -1,6 +1,7 @@
 # Handoff notes
 
 ## Current state (2026-12-23)
+- DOING NOW: reviewing TMPlayer (dracu-lah/TMPlayer, GPL-3.0) code to decide whether to reuse it. No app code changed for this.
 - DOING NOW: resume from old .part after reinstall (error "file exists"/"permission denied"). Files: AndroidManifest.xml, MainActivity.kt (All files access), engine/download.go (fallback .new.part). UNTESTED.
 - Next step: check build, install OVER the app (first update test, UNTESTED), allow All files access, see if download resumes.
 - Signing: build 53b5477 APK matched ~/tdl.keystore.
