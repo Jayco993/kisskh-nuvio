@@ -3,8 +3,7 @@
 ## Current state (2026-12-23)
 - Goal: simple download-only Android app based on tdl's download logic. Top priority: downloads must not pause or stop on their own.
 - Code pushed: `tdl-app/engine` (Go), `tdl-app/android` (Kotlin). **First build succeeded (commit e7b0e51). App installs and shows login; downloads not tested.**
-- Owner has the redesign APK but dislikes the design (download test UNTESTED).
-- Next step: restyle like github.com/dracu-lah/TMPlayer (look only, no GPL code): dark, sky-blue accent, filter pills, rounded cards, floating bottom bar. Owner attaches tdl-ui.zip.
+- Next step: check the v3 UI build, install, test login and a download (all UNTESTED). Why: owner disliked the old UI; v3 follows TMPlayer's look (no code copied).
 - Auto log workflow is installed and working (bottom of this file).
 
 ## Workflow file changes
@@ -21,11 +20,11 @@
 - Signing key is cached by Actions (dropped after 7 idle days); then uninstall before updating.
 
 ## Recent changes (last 5)
-1. 2026-12-24: owner rejected the redesigned UI; a new design is next.
-2. 2026-12-23: redesigned the UI (owner found it ugly), script via Termux; build not checked yet.
-3. 2026-12-23: owner installed the handoff workflow from Termux; confirmed it runs.
-4. 2026-12-23: confirmed first build succeeded; retried adding the handoff workflow, still 403.
-5. 2026-12-23: added auto-handoff workflow copy (`tdl-app/handoff.yml`).
+1. 2026-12-24: new v3 UI in MainActivity.kt; build UNTESTED.
+2. 2026-12-24: owner rejected the redesigned UI; a new design is next.
+3. 2026-12-23: redesigned the UI (owner found it ugly), script via Termux; build not checked yet.
+4. 2026-12-23: owner installed the handoff workflow from Termux; confirmed it runs.
+5. 2026-12-23: confirmed first build succeeded; retried adding the handoff workflow, still 403.
 <!-- auto:start -->
 ## Auto log (written by GitHub, do not edit)
 - Last build: result: success commit: 2b8735f9133fff7ac1613a55d48910e7b6f1f72b 
