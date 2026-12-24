@@ -2,9 +2,11 @@
 
 ## Current state (2026-12-23)
 - Goal: simple download-only Android app based on tdl's download logic. Top priority: downloads must not pause or stop on their own.
-- Code pushed: `tdl-app/engine` (Go), `tdl-app/android` (Kotlin). **First build succeeded (commit e7b0e51). App installs and shows login; downloads not tested.**
-- Next step: test v4 (Saved Messages main screen, tap to download, retry), UNTESTED. Then folder choice and UI refine. Files: engine/saved.go, engine/download.go, MainActivity.kt.
-- DOING NOW: fixed signing key so updates install over the old app. Why: owner had to reinstall and log in. Files: tdl-app.yml, app/build.gradle.kts, secret TDL_KEYSTORE_B64, key at ~/tdl.keystore (UNTESTED).
+- Code pushed: `tdl-app/engine` (Go), `tdl-app/android` (Kotlin). Latest build ab3227a succeeded; app installed, a download started.
+- Problem: after closing the app, download at 14% (56 of 380 MB) showed "retrying: invoke pool: rpcDoRequest: retryUntilAck: engine forcibly closed: context canceled". Cause unknown.
+- DOING NOW: find why closing the app breaks the download (top priority). Read tdl-app engine + android code. No code changed yet.
+- Next step: send /sdcard/Download/tdl-code.txt to Claude.
+- Signing key fix: built; updating over the old app UNTESTED.
 - Auto log workflow is installed and working (bottom of this file).
 
 ## Workflow file changes
@@ -20,12 +22,17 @@
 - No restart after phone reboot (open the app).
 - Signing key is cached by Actions (dropped after 7 idle days); then uninstall before updating.
 
+## For a new chat
+- Rules: phone + Termux only; give copy-paste commands and wait for output; no GitHub connector unless told; write plan here and push before a task, update and push after; mark untested as UNTESTED.
+- Attach: screenshot of the problem, tdl-code.txt if code is needed.
+- Prompt: "Repo Jayco993/kisskh-nuvio (master): run cat HANDOFF.md with me and continue."
+
 ## Recent changes (last 5)
-1. 2026-12-24: new v3 UI in MainActivity.kt; build UNTESTED.
-2. 2026-12-24: owner rejected the redesigned UI; a new design is next.
-3. 2026-12-23: redesigned the UI (owner found it ugly), script via Termux; build not checked yet.
-4. 2026-12-23: owner installed the handoff workflow from Termux; confirmed it runs.
-5. 2026-12-23: confirmed first build succeeded; retried adding the handoff workflow, still 403.
+1. 2026-12-24: owner reported download error after closing app; investigating.
+2. 2026-12-24: new v3 UI in MainActivity.kt; build UNTESTED.
+3. 2026-12-24: owner rejected the redesigned UI; a new design is next.
+4. 2026-12-23: redesigned the UI (owner found it ugly), script via Termux; build not checked yet.
+5. 2026-12-23: owner installed the handoff workflow from Termux; confirmed it runs.
 <!-- auto:start -->
 ## Auto log (written by GitHub, do not edit)
 - Last build: result: success commit: ab3227a2da80ef5d01d557e6219e4b6b10a7475d 
