@@ -36,11 +36,17 @@ type link struct {
 	username string
 	channel  int64
 	msg      int
+	saved    bool
 }
 
 func parseLink(s string) (link, error) {
 	var l link
 	s = strings.TrimSpace(s)
+	if rest, ok := strings.CutPrefix(s, "saved:"); ok {
+		n, err := strconv.Atoi(rest)
+		l.saved, l.msg = true, n
+		return l, err
+	}
 	if !strings.Contains(s, "://") {
 		s = "https://" + s
 	}
@@ -231,14 +237,19 @@ func resolve(ctx context.Context, api *tg.Client, s string) (media, error) {
 	}
 	ctx, cancel := context.WithTimeout(ctx, 3*time.Minute)
 	defer cancel()
-	ch, err := findChannel(ctx, api, l)
-	if err != nil {
-		return m, err
+	var res tg.MessagesMessagesClass
+	prefix := fmt.Sprintf("saved_%d_", l.msg)
+	id := []tg.InputMessageClass{&tg.InputMessageID{ID: l.msg}}
+	if l.saved {
+		res, err = api.MessagesGetMessages(ctx, id)
+	} else {
+		ch, cerr := findChannel(ctx, api, l)
+		if cerr != nil {
+			return m, cerr
+		}
+		prefix = fmt.Sprintf("%d_%d_", ch.ChannelID, l.msg)
+		res, err = api.ChannelsGetMessages(ctx, &tg.ChannelsGetMessagesRequest{Channel: ch, ID: id})
 	}
-	res, err := api.ChannelsGetMessages(ctx, &tg.ChannelsGetMessagesRequest{
-		Channel: ch,
-		ID:      []tg.InputMessageClass{&tg.InputMessageID{ID: l.msg}},
-	})
 	if err != nil {
 		return m, err
 	}
@@ -250,7 +261,12 @@ func resolve(ctx context.Context, api *tg.Client, s string) (media, error) {
 	if !ok {
 		return m, permanent{"message not found"}
 	}
-	prefix := fmt.Sprintf("%d_%d_", ch.ChannelID, l.msg)
+	return mediaOf(msg, prefix)
+}
+
+// mediaOf describes the file attached to a message.
+func mediaOf(msg *tg.Message, prefix string) (media, error) {
+	var m media
 	switch v := msg.Media.(type) {
 	case *tg.MessageMediaDocument:
 		d, ok := v.Document.(*tg.Document)

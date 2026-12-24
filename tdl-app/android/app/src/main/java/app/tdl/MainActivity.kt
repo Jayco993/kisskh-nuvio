@@ -83,6 +83,16 @@ class MainActivity : Activity() {
     private val chips = ArrayList<TextView>()
     private val cards = LinkedHashMap<Long, Card>()
     private var filter = "All"
+    private lateinit var savedPage: View
+    private lateinit var downloadsPage: View
+    private lateinit var savedList: LinearLayout
+    private lateinit var savedNote: TextView
+    private lateinit var more: TextView
+    private lateinit var downloadsTab: TextView
+    private lateinit var backTab: TextView
+    private lateinit var addTab: TextView
+    private var nextPage = 0
+    private var loaded = false
     private var auth = ""
     private var shown = ""
     private var draft = ""
@@ -205,18 +215,105 @@ class MainActivity : Activity() {
             addView(list, below(0))
             addView(empty, below(0))
         }
+        savedList = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        savedNote = label("", 14f, MUTED)
+        more = pill("Load older files", RAISED, TEXT) { loadSaved() }
+        val savedBox = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(18), dp(24), dp(18), dp(110))
+            addView(label("Saved Messages", 30f, TEXT, true))
+            addView(savedNote, below(2))
+            addView(pill("↻  Refresh", SURFACE, ACCENT) { reload() }, below(14, WRAP))
+            addView(savedList, below(4))
+            addView(more, below(16))
+        }
+        savedPage = ScrollView(this).apply { addView(savedBox) }
+        downloadsPage = ScrollView(this).apply { addView(box) }
+        downloadsTab = pill("↓  Downloads", ACCENT, ON_ACCENT) { page(true) }
+        backTab = pill("← Saved", SURFACE, TEXT) { page(false) }
+        addTab = pill("+  Add link", ACCENT, ON_ACCENT) { openSheet("") }
         val dock = LinearLayout(this).apply {
             background = rounded(SURFACE, 40, LINE)
             elevation = dp(8).toFloat()
             setPadding(dp(6), dp(6), dp(6), dp(6))
-            addView(pill("Paste link", SURFACE, TEXT) { openSheet(clipboard()) })
-            addView(pill("+  Add", ACCENT, ON_ACCENT) { openSheet("") })
+            addView(backTab)
+            addView(addTab)
+            addView(downloadsTab)
         }
+        page(false)
         return FrameLayout(this).apply {
-            addView(ScrollView(this@MainActivity).apply { addView(box) }, FrameLayout.LayoutParams(MATCH, MATCH))
+            addView(savedPage, FrameLayout.LayoutParams(MATCH, MATCH))
+            addView(downloadsPage, FrameLayout.LayoutParams(MATCH, MATCH))
             addView(dock, FrameLayout.LayoutParams(WRAP, WRAP, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply {
                 bottomMargin = dp(20)
             })
+        }
+    }
+
+    private fun page(downloads: Boolean) {
+        savedPage.visibility = if (downloads) View.GONE else View.VISIBLE
+        downloadsPage.visibility = if (downloads) View.VISIBLE else View.GONE
+        downloadsTab.visibility = savedPage.visibility
+        backTab.visibility = downloadsPage.visibility
+        addTab.visibility = downloadsPage.visibility
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onBackPressed() {
+        if (auth == "ok" && downloadsPage.visibility == View.VISIBLE) page(false) else super.onBackPressed()
+    }
+
+    private fun reload() {
+        if (!more.isEnabled) return
+        nextPage = 0
+        savedList.removeAllViews()
+        loadSaved()
+    }
+
+    private fun loadSaved() {
+        savedNote.text = "Loading…"
+        more.visibility = View.VISIBLE
+        var json = ""
+        val offset = nextPage
+        run(more, { json = Engine.saved(offset.toLong()) }) {
+            val data = JSONObject(json)
+            val files = data.getJSONArray("items")
+            for (i in 0 until files.length()) savedList.addView(savedRow(files.getJSONObject(i)), below(10))
+            nextPage = data.getInt("next")
+            more.visibility = if (nextPage == 0) View.GONE else View.VISIBLE
+            savedNote.text = "${savedList.childCount} files · tap to download"
+        }
+    }
+
+    private fun savedRow(file: JSONObject): View {
+        val id = file.getInt("id")
+        val name = file.getString("name")
+        val tile = label("↓", 22f, Color.WHITE, true).apply {
+            gravity = Gravity.CENTER
+            background = rounded(HUES[id % HUES.size], 14)
+        }
+        val titles = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            addView(label(name, 15f, TEXT, true).apply {
+                maxLines = 2
+                ellipsize = TextUtils.TruncateAt.END
+            })
+            addView(label("${file.getLong("size") / 1048576} MB", 13f, MUTED), below(2))
+        }
+        return LinearLayout(this).apply {
+            setGravity(Gravity.CENTER_VERTICAL)
+            background = RippleDrawable(ColorStateList.valueOf(0x40FFFFFF), rounded(SURFACE, 22), null)
+            setPadding(dp(14), dp(14), dp(14), dp(14))
+            addView(tile, LinearLayout.LayoutParams(dp(48), dp(48)))
+            addView(titles, LinearLayout.LayoutParams(0, WRAP, 1f).apply { leftMargin = dp(14) })
+            setOnClickListener {
+                try {
+                    Engine.add("saved:$id")
+                    Toast.makeText(this@MainActivity, "Added to Downloads", Toast.LENGTH_SHORT).show()
+                } catch (e: Exception) {
+                    Toast.makeText(this@MainActivity, e.message, Toast.LENGTH_LONG).show()
+                }
+            }
         }
     }
 
@@ -413,8 +510,14 @@ class MainActivity : Activity() {
             "need_code" -> InputType.TYPE_CLASS_NUMBER
             else -> InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
         }
+        if (auth == "ok" && !loaded) {
+            loaded = true
+            // Posted so the first refresh finishes before the request starts.
+            handler.post { reload() }
+        }
         if (auth == "ok" && openDraft) {
             openDraft = false
+            page(true)
             openSheet("")
         }
     }
@@ -495,8 +598,12 @@ class MainActivity : Activity() {
         val megabytes = if (size > 0) "  ·  ${done / 1048576} of ${size / 1048576} MB" else ""
         card.info.text = "${state.replaceFirstChar { it.uppercase() }}  ·  $percent%$megabytes"
         card.info.setTextColor(color)
-        card.error.text = error
+        val failed = card.group == "Failed"
+        val link = item.getString("link")
+        card.error.text = if (failed) "$error\nTap to retry" else error
         card.error.visibility = if (error.isEmpty()) View.GONE else View.VISIBLE
+        card.view.setOnClickListener(if (failed) View.OnClickListener { Engine.add(link) } else null)
+        card.view.isClickable = failed
     }
 
     private fun confirmRemove(id: Long) {

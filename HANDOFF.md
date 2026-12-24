@@ -3,7 +3,7 @@
 ## Current state (2026-12-23)
 - Goal: simple download-only Android app based on tdl's download logic. Top priority: downloads must not pause or stop on their own.
 - Code pushed: `tdl-app/engine` (Go), `tdl-app/android` (Kotlin). **First build succeeded (commit e7b0e51). App installs and shows login; downloads not tested.**
-- Next step: DOING NOW: TOP PRIORITY list Saved Messages files in app and download by tap (no links), then retry, folder choice, UI refine. Why: links from saved files point to the bot and fail. Owner attaches tdl-code.zip.
+- Next step: test v4 (Saved Messages main screen, tap to download, retry), UNTESTED. Then folder choice and UI refine. Files: engine/saved.go, engine/download.go, MainActivity.kt.
 - Auto log workflow is installed and working (bottom of this file).
 
 ## Workflow file changes
