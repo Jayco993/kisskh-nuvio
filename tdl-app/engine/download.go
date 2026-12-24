@@ -368,7 +368,14 @@ func download(ctx context.Context, c *telegram.Client, it *item) error {
 		return nil
 	}
 
-	f, err := os.OpenFile(final+".part", os.O_CREATE|os.O_WRONLY, 0o644)
+	part := final + ".part"
+	f, err := os.OpenFile(part, os.O_CREATE|os.O_WRONLY, 0o644)
+	if errors.Is(err, os.ErrExist) || errors.Is(err, os.ErrPermission) {
+		// Android blocks this name (left by an old install): use another.
+		part = final + ".new.part"
+		update(func() { it.Part = part })
+		f, err = os.OpenFile(part, os.O_CREATE|os.O_WRONLY, 0o644)
+	}
 	if err != nil {
 		return err
 	}
@@ -446,7 +453,7 @@ func download(ctx context.Context, c *telegram.Client, it *item) error {
 	if err := f.Sync(); err != nil {
 		return err
 	}
-	return os.Rename(final+".part", final)
+	return os.Rename(part, final)
 }
 
 func fetch(ctx context.Context, api *tg.Client, loc tg.InputFileLocationClass, off int64) ([]byte, error) {
