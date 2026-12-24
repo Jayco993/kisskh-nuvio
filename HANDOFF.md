@@ -28,8 +28,8 @@
 <!-- auto:start -->
 ## Auto log (written by GitHub, do not edit)
 - Last build: result: success commit: 2b8735f9133fff7ac1613a55d48910e7b6f1f72b 
+- 2026-12-24 bb93cbe tdl-app: v3 UI
+- 2026-12-24 06fd89a handoff: TMPlayer design reference [skip ci]
+- 2026-12-24 04e4be7 handoff: UI redesign requested [skip ci]
 - 2026-12-23 549ad15 tdl-app: build success [skip ci]
 - 2026-12-23 2b8735f tdl-app: redesign screens
-- 2026-12-23 30164d2 Add handoff workflow
-- 2026-12-23 64c5ef9 Add auto-handoff workflow copy [skip ci]
-- 2026-12-23 547bf2d tdl-app: build success [skip ci]
