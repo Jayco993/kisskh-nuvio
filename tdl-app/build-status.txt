@@ -1,5 +1,5 @@
 result: success
-commit: 70c5f0d7f320c538c3c7c3b9f2e16310c745654b
+commit: ab3227a2da80ef5d01d557e6219e4b6b10a7475d
 
 go: downloading github.com/kr/pretty v0.2.1
 go: downloading github.com/kr/text v0.2.0
@@ -41,7 +41,6 @@ Daemon will be stopped at the end of the build
 > Task :app:parseDebugLocalResources
 > Task :app:processDebugMainManifest
 > Task :app:processDebugManifest
-> Task :app:processDebugManifestForPackage
 > Task :app:javaPreCompileDebug
 > Task :app:mergeDebugShaders
 > Task :app:compileDebugShaders NO-SOURCE
@@ -49,19 +48,20 @@ Daemon will be stopped at the end of the build
 > Task :app:mergeDebugAssets
 > Task :app:compressDebugAssets
 > Task :app:mergeDebugStartupProfile
+> Task :app:processDebugManifestForPackage
 > Task :app:checkDebugDuplicateClasses
 > Task :app:mergeDebugJniLibFolders
-> Task :app:processDebugResources
 > Task :app:mergeLibDexDebug
-> Task :app:mergeDebugNativeLibs
-> Task :app:desugarDebugFileDependencies
 > Task :app:validateSigningDebug
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
+> Task :app:mergeDebugNativeLibs
+> Task :app:processDebugResources
 
 > Task :app:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libgojni.so.
 
+> Task :app:desugarDebugFileDependencies
 > Task :app:mergeExtDexDebug
 
 > Task :app:compileDebugKotlin
@@ -77,7 +77,7 @@ w: file:///home/runner/work/kisskh-nuvio/kisskh-nuvio/tdl-app/android/app/src/ma
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798082834162.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798083308958.json
 
-BUILD SUCCESSFUL in 20s
+BUILD SUCCESSFUL in 22s
 37 actionable tasks: 37 executed
