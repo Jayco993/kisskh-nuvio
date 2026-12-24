@@ -33,9 +33,9 @@
 5. 2026-12-23: redesigned the UI (owner found it ugly), script via Termux; build not checked yet.
 <!-- auto:start -->
 ## Auto log (written by GitHub, do not edit)
-- Last build: result: success commit: ab3227a2da80ef5d01d557e6219e4b6b10a7475d 
+- Last build: result: success commit: 53b5477599c3306a59326e442feeebb40e6838a1 
+- 2026-12-24 84b7a85 tdl-app: build success [skip ci]
 - 2026-12-24 53b5477 tdl-app: longer chunk timeout, per-chunk progress
 - 2026-12-24 e5d2b89 handoff: plan download retry fix [skip ci]
 - 2026-12-24 54e553e handoff: plan download-stop bug [skip ci]
 - 2026-12-24 912a8f8 tdl-app: build success [skip ci]
-- 2026-12-24 ab3227a tdl-app: fixed signing key
