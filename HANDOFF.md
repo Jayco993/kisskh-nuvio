@@ -28,8 +28,8 @@
 <!-- auto:start -->
 ## Auto log (written by GitHub, do not edit)
 - Last build: result: success commit: bb93cbea3dca9f7aece6b3e27fadde95b5c35937 
-- 2026-12-24 81a9c46 tdl-app: build success [skip ci]
-- 2026-12-24 bb93cbe tdl-app: v3 UI
-- 2026-12-24 06fd89a handoff: TMPlayer design reference [skip ci]
-- 2026-12-24 04e4be7 handoff: UI redesign requested [skip ci]
-- 2026-12-23 549ad15 tdl-app: build success [skip ci]
+- 2026-12-24 70c5f0d tdl-app: v4 saved messages
+- 2026-12-24 8844936 handoff: saved messages is priority [skip ci]
+- 2026-12-24 d6cbfce handoff: plan saved messages, retry, folder [skip ci]
+- 2026-12-24 402a8e4 handoff: testing v3 APK [skip ci]
+- 2026-12-24 2d925fc handoff: v3 build succeeded [skip ci]
