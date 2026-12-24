@@ -22,7 +22,7 @@ import (
 const (
 	chunk   = 512 * 1024
 	threads = 4
-	stall   = 60 * time.Second
+	stall   = 3 * time.Minute
 )
 
 var errRemoved = errors.New("removed")
@@ -435,6 +435,9 @@ func download(ctx context.Context, c *telegram.Client, it *item) error {
 				return err
 			}
 			offset += want
+			mu.Lock()
+			it.Done, it.Error = offset, ""
+			mu.Unlock()
 		}
 		mu.Lock()
 		it.Done, it.Error = offset, ""
