@@ -4,6 +4,7 @@
 - Goal: simple download-only Android app based on tdl's download logic. Top priority: downloads must not pause or stop on their own.
 - Code pushed: `tdl-app/engine` (Go), `tdl-app/android` (Kotlin). **First build succeeded (commit e7b0e51). App installs and shows login; downloads not tested.**
 - Next step: test v4 (Saved Messages main screen, tap to download, retry), UNTESTED. Then folder choice and UI refine. Files: engine/saved.go, engine/download.go, MainActivity.kt.
+- DOING NOW: fixed signing key so updates install over the old app. Why: owner had to reinstall and log in. Files: tdl-app.yml, app/build.gradle.kts, secret TDL_KEYSTORE_B64, key at ~/tdl.keystore (UNTESTED).
 - Auto log workflow is installed and working (bottom of this file).
 
 ## Workflow file changes
