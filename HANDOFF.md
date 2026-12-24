@@ -3,7 +3,7 @@
 ## Current state (2026-12-23)
 - Goal: simple download-only Android app based on tdl's download logic. Top priority: downloads must not pause or stop on their own.
 - Code pushed: `tdl-app/engine` (Go), `tdl-app/android` (Kotlin). **First build succeeded (commit e7b0e51). App installs and shows login; downloads not tested.**
-- Next step: install the v3 APK (Download/tdl-v3), test login and a download (UNTESTED). v3 build succeeded.
+- Next step: DOING NOW: owner tests the v3 APK (install, design, login, download with screen locked), all UNTESTED. Why: confirm downloads do not stop. Files: Download/tdl-v3/tdl-apk/app-debug.apk, MainActivity.kt.
 - Auto log workflow is installed and working (bottom of this file).
 
 ## Workflow file changes
